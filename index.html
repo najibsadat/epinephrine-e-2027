@@ -1675,7 +1675,8 @@
           safeSet(KEY_NAME, userName);
           safeSet(KEY_ROLL, userRoll);
           safeSet(KEY_NICK, userNick);
-          safeSet(KEY_ENTERED, '1');
+          try { sessionStorage.setItem('epi_e_in_wall_session_v1', '1'); } catch (e) {}
+
           updateIdentityUI();
           resizeSkyCanvas();
           renderWall();
@@ -1697,7 +1698,8 @@
           safeSet(KEY_NAME, '');
           safeSet(KEY_ROLL, '');
           safeSet(KEY_NICK, '');
-          safeSet(KEY_ENTERED, '1');
+          try { sessionStorage.setItem('epi_e_in_wall_session_v1', '1'); } catch (e) {}
+
           updateIdentityUI();
           resizeSkyCanvas();
           renderWall();
@@ -1828,6 +1830,31 @@
           ctx.fillStyle = '#71717a';
           ctx.font = '600 22px system-ui, sans-serif';
           ctx.fillText('EPINEPHRINE E \u2022 2022 TO INFINITY', W / 2, 1245);
+        } catch (e) {}
+      }
+
+      var audioCtx = null, holdOsc = null, holdGain = null;
+
+      function getAudioCtx() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+
+      function playPinSound() {
+        try {
+          var ctx = getAudioCtx();
+          if (!ctx) return;
+          var osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          g.gain.setValueAtTime(0.07, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(); osc.stop(ctx.currentTime + 0.2);
         } catch (e) {}
       }
 
@@ -2209,7 +2236,7 @@
 
       function beginHold(e) {
         if (e && e.cancelable) e.preventDefault();
-        if (isLaunching || isLitReady) return;
+        if (isLaunching || isLitReady || holdRaf) return;
         if (!balloonInput.value.trim()) {
           balloonInput.focus();
           showToast('Write a wish first!');
@@ -2280,37 +2307,6 @@
           balloonModal.style.display = 'none';
           showToast('Wish floating in the starry sky \u2728');
         }, 2800);
-      }
-
-      /* -----------------------------------------------------------------------
-         SHARE CARD CANVAS POSTER
-         ----------------------------------------------------------------------- */
-      function drawShareCard(post) {
-        try {
-          var ctx = shareCanvas.getContext('2d'), W = 1080, H = 1350;
-          ctx.fillStyle = '#0a0a0d'; ctx.fillRect(0, 0, W, H);
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#f4f4f5'; ctx.font = '800 66px system-ui, sans-serif'; ctx.fillText('Epinephrine E', W / 2, 165);
-          ctx.fillStyle = '#a1a1aa'; ctx.font = '500 28px system-ui, sans-serif'; ctx.fillText('2022 to infinity', W / 2, 218);
-          ctx.save(); ctx.translate(W / 2, 700); ctx.rotate((post.rot || -1.2) * Math.PI / 180);
-          ctx.fillStyle = post.color || '#fef3c7'; ctx.fillRect(-390, -390, 780, 780); ctx.restore();
-          ctx.fillStyle = post.category === 'WISH' ? '#9f1239' : '#0f172a';
-          ctx.font = '800 26px system-ui, sans-serif'; ctx.fillText(post.category, W / 2, 425);
-          ctx.fillStyle = '#0f172a'; ctx.font = '600 44px "Segoe Print", Georgia, cursive, serif';
-          var words = post.text.split(/\s+/), line = '', lines = [];
-          for (var i = 0; i < words.length; i++) {
-            var test = line + words[i] + ' ';
-            if (ctx.measureText(test).width > 640 && i > 0) { lines.push(line.trim()); line = words[i] + ' '; } else line = test;
-          }
-          lines.push(line.trim());
-          var sy = 700 - (lines.length * 64) / 2 + 32;
-          lines.forEach(function (l, idx) { ctx.fillText(l, W / 2, sy + idx * 64); });
-          ctx.fillStyle = 'rgba(15,23,42,0.82)'; ctx.font = '700 32px system-ui, sans-serif';
-          ctx.fillText('\u2014 ' + (post.author || 'Anonymous'), W / 2, 1005);
-          ctx.fillStyle = 'rgba(15,23,42,0.6)'; ctx.font = '600 24px system-ui, sans-serif';
-          ctx.fillText('\uD83D\uDCAC ' + (post.replies ? post.replies.length : 0) + '/5 replies', W / 2, 1055);
-          ctx.fillStyle = '#71717a'; ctx.font = '600 22px system-ui, sans-serif'; ctx.fillText('EPINEPHRINE E \u2022 2022 TO INFINITY', W / 2, 1245);
-        } catch (e) {}
       }
 
       /* -----------------------------------------------------------------------
@@ -2538,27 +2534,6 @@
         }
       });
 
-      wallContainer.addEventListener('submit', function (e) {
-        var form = e.target;
-        if (!form || form.getAttribute('data-reply-form') !== '1') return;
-        e.preventDefault();
-        var id = form.getAttribute('data-id');
-        var inp = form.querySelector('.reply-input');
-        var txt = inp ? inp.value.trim() : '';
-        if (!txt) return;
-        var p = posts.find(function (x) { return x.id === id; });
-        if (!p) return;
-        if (!Array.isArray(p.replies)) p.replies = [];
-        if (p.replies.length >= MAX_REPLIES_PER_NOTE) {
-          showToast('Reply limit reached (5/5)');
-          return;
-        }
-        p.replies.push({ id: 'r-' + Date.now(), author: getAuthorLabel(userName, userRoll, userNick), text: txt, createdAt: Date.now() });
-        expandedReplies[id] = true;
-        savePosts(); renderWall();
-        showToast('Reply added');
-      });
-
       closeShareBtn.addEventListener('click', function () { shareModal.style.display = 'none'; });
       downloadShareBtn.addEventListener('click', function () {
         try {
@@ -2577,7 +2552,13 @@
         updateCountdown();
         setInterval(updateCountdown, 1000);
         initFirebaseSync();
-        if (safeGet(KEY_ENTERED, '') === '1') {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+var isReload = nav && nav.type === 'reload';
+var inSession = false;
+try { inSession = sessionStorage.getItem('epi_e_in_wall_session_v1') === '1'; } catch (e) {}
+if (isReload && inSession) {
+
+
           entryGate.style.display = 'none';
           appRoot.style.display = 'flex';
           updateIdentityUI();
