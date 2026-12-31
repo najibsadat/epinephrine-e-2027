@@ -1,0 +1,2596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Epinephrine E • 2022 to infinity</title>
+  <style>
+    /* =========================================================================
+       1. RESET & DESIGN TOKENS (100% Self-Contained, Zero External CDNs)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-black: #0a0a0d;
+      --bg-charcoal: #14141a;
+      --bg-elevated: #1c1c25;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --text-primary: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --crimson: #e11d48;
+      --crimson-hover: #f43f5e;
+      --amber: #fbbf24;
+      --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-hand: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', Georgia, cursive, serif;
+    }
+
+    html, body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-black);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* =========================================================================
+       2. ENTRY GATE (Visible by default with display: flex)
+       ========================================================================= */
+    #entry-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.16), transparent 50%),
+        radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.08), transparent 42%),
+        var(--bg-black);
+      overflow-y: auto;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 410px;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--crimson);
+      border-radius: 22px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      margin: auto;
+    }
+
+    .gate-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .gate-title {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .gate-title span {
+      color: var(--crimson);
+    }
+
+    .gate-subtitle {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .gate-notice {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #f4f4f5;
+      background-color: rgba(225, 29, 72, 0.12);
+      border: 1px solid rgba(225, 29, 72, 0.38);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e4e4e7;
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      min-height: 46px;
+      background-color: var(--bg-black);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 15px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2);
+    }
+
+    .gate-error {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fda4af;
+      background-color: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin: 4px 0 14px;
+      text-align: center;
+    }
+
+    .btn-primary {
+      width: 100%;
+      min-height: 48px;
+      background-color: var(--crimson);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--crimson-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      min-height: 44px;
+      background-color: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #d4d4d8;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       3. MAIN APP & STARRY NIGHT SKY HEADER (Hidden initially)
+       ========================================================================= */
+    #app-root {
+      display: none;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--bg-black);
+    }
+
+    .sky-header {
+      position: relative;
+      width: 100%;
+      min-height: 178px;
+      background: linear-gradient(180deg, #04050c 0%, #0b1126 62%, var(--bg-black) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    #sky-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .stars-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+      animation: twinkle var(--tw-dur, 3s) ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.25; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .sky-balloons-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .sky-balloon-star {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 58%, rgba(225, 29, 72, 0.8) 100%);
+      box-shadow: 0 0 12px 4px rgba(251, 191, 36, 0.7);
+      pointer-events: auto;
+      cursor: pointer;
+      animation: floatStar var(--fd-dur, 4.2s) ease-in-out infinite alternate;
+      transition: transform 0.2s ease;
+    }
+
+    .sky-balloon-star:hover {
+      transform: scale(1.65);
+      z-index: 10;
+    }
+
+    @keyframes floatStar {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-6px); }
+    }
+
+    .moon-wrap {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      z-index: 5;
+    }
+
+    .moon-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .moon-disc {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffdf0 0%, #fef08a 52%, #eab308 100%);
+      box-shadow:
+        0 0 20px 5px rgba(254, 240, 138, 0.45),
+        0 0 56px 18px rgba(251, 191, 36, 0.18);
+      position: relative;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .moon-disc.admin-on {
+      box-shadow:
+        0 0 22px 6px rgba(225, 29, 72, 0.7),
+        0 0 56px 18px rgba(225, 29, 72, 0.28);
+    }
+
+    .moon-disc::after {
+      content: '';
+      position: absolute;
+      top: 9px;
+      left: 11px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(180, 140, 40, 0.16);
+      box-shadow: 15px 13px 0 3px rgba(180, 140, 40, 0.14), 6px 21px 0 -1px rgba(180, 140, 40, 0.12);
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 4;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .header-top {
+      padding-right: 70px;
+    }
+
+    .brand-title {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .brand-title span {
+      color: var(--crimson);
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #cbd5e1;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .identity-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .identity-badge {
+      min-height: 28px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background-color: rgba(20, 20, 26, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .identity-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #4ade80;
+    }
+
+    .sky-counter {
+      font-size: 11px;
+      color: #fde68a;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sync-pill {
+      min-height: 24px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: rgba(20, 20, 26, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+    }
+
+    .sync-pill.live {
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #86efac;
+    }
+
+    .countdown-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding-top: 8px;
+      padding-bottom: 2px;
+    }
+
+    .countdown-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(10, 10, 13, 0.9);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.08em;
+      color: #fde68a;
+      white-space: nowrap;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.16);
+    }
+
+    /* =========================================================================
+       4. CONTROLS BAR (Filter Pills + Wish Balloon Left + Sort Right)
+       ========================================================================= */
+    .room-main {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 10px 165px;
+      flex: 1;
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .filter-pills {
+      display: inline-flex;
+      align-self: flex-start;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .filter-pill {
+      min-height: 30px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-pill.active {
+      background-color: var(--text-primary);
+      color: var(--bg-black);
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #open-balloon-btn {
+      min-height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b 0%, #e11d48 100%);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.35), 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease;
+    }
+
+    #open-balloon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .sort-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sort-select {
+      min-height: 34px;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .post-count {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .post-count strong {
+      color: var(--amber);
+    }
+
+    /* =========================================================================
+       5. COMPACT, AUTO-SIZING 2-COLUMN MASONRY STICKY NOTE WALL
+       ========================================================================= */
+    .empty-state {
+      width: 100%;
+      max-width: 400px;
+      margin: 26px auto;
+      background-color: var(--bg-charcoal);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 34px 20px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .masonry-wall {
+      column-count: 2;
+      column-gap: 10px;
+      width: 100%;
+    }
+
+    @media (min-width: 700px) {
+      .masonry-wall {
+        column-count: 3;
+        column-gap: 14px;
+      }
+    }
+
+    .sticky-note {
+      position: relative;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      display: inline-block;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 18px 10px 10px;
+      border-radius: 3px 3px 12px 3px;
+      color: #1e293b;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42), inset 0 -10px 18px rgba(0, 0, 0, 0.04);
+      transform: rotate(var(--note-rot, -1deg));
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sticky-note:hover,
+    .sticky-note:focus-within {
+      transform: rotate(0deg) translateY(-2px);
+      z-index: 10;
+    }
+
+    .note-tape {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%) rotate(var(--tape-rot, 1deg));
+      width: 48px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.5);
+      border-left: 1px dashed rgba(0, 0, 0, 0.09);
+      border-right: 1px dashed rgba(0, 0, 0, 0.09);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+      pointer-events: none;
+    }
+
+    .note-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .note-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .note-index {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+    }
+
+    .note-tag {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .tag-wish {
+      background-color: rgba(225, 29, 72, 0.15);
+      color: #9f1239;
+    }
+
+    .tag-memory {
+      background-color: rgba(15, 23, 42, 0.1);
+      color: #0f172a;
+    }
+
+    .admin-del-btn {
+      font-size: 11px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background-color: rgba(225, 29, 72, 0.9);
+      color: #ffffff;
+    }
+
+    .note-text {
+      font-family: var(--font-hand);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #0f172a;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      margin-bottom: 7px;
+    }
+
+    .note-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: rgba(15, 23, 42, 0.72);
+      margin-bottom: 6px;
+    }
+
+    .note-author {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 65%;
+    }
+
+    .note-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.18);
+    }
+
+    .note-btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .react-btn,
+    .reply-toggle-btn,
+    .share-icon-btn {
+      min-height: 24px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      font-size: 10px;
+      font-weight: 700;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .react-btn.active {
+      background-color: rgba(225, 29, 72, 0.22);
+      border-color: rgba(225, 29, 72, 0.6);
+      color: #881337;
+    }
+
+    .share-icon-btn {
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 0 6px;
+    }
+
+    /* Expandable Reply Thread */
+    .replies-box {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .reply-strip {
+      background-color: rgba(255, 255, 255, 0.68);
+      border-left: 2.5px solid rgba(15, 23, 42, 0.35);
+      border-radius: 3px 7px 7px 3px;
+      padding: 5px 7px;
+    }
+
+    .reply-text {
+      font-family: var(--font-hand);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0f172a;
+      word-break: break-word;
+    }
+
+    .reply-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5px;
+      font-weight: 600;
+      color: rgba(30, 41, 59, 0.72);
+      margin-top: 2px;
+    }
+
+    .reply-empty {
+      font-size: 10px;
+      color: rgba(30, 41, 59, 0.62);
+      text-align: center;
+      padding: 2px 0;
+    }
+
+    .reply-form {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .reply-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 30px;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.22);
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: 11.5px;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .reply-send {
+      min-height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      background-color: #1e293b;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .reply-limit-notice {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #9f1239;
+      background-color: rgba(225, 29, 72, 0.12);
+      border: 1px dashed rgba(225, 29, 72, 0.35);
+      border-radius: 7px;
+      padding: 5px 6px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       6. BOTTOM COMPOSER BAR
+       ========================================================================= */
+    .composer-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background-color: rgba(10, 10, 13, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 10px 12px;
+    }
+
+    .composer-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .composer-tools {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .composer-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-toggle {
+      display: inline-flex;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .cat-btn {
+      min-height: 25px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .cat-btn.active-wish {
+      background-color: var(--crimson);
+      color: #ffffff;
+    }
+
+    .cat-btn.active-memory {
+      background-color: var(--text-primary);
+      color: var(--bg-black);
+    }
+
+    .color-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .color-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      transition: transform 0.15s ease;
+    }
+
+    .color-dot.active {
+      border-color: #ffffff;
+      transform: scale(1.18);
+    }
+
+    .composer-meta {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .composer-meta strong {
+      color: var(--text-primary);
+    }
+
+    .composer-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    #post-textarea {
+      flex: 1;
+      min-height: 44px;
+      max-height: 100px;
+      background-color: var(--bg-charcoal);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 14.5px;
+      line-height: 1.38;
+      color: var(--text-primary);
+      outline: none;
+      resize: none;
+    }
+
+    #post-textarea:focus {
+      border-color: var(--crimson);
+    }
+
+    #send-btn {
+      width: 46px;
+      height: 44px;
+      border-radius: 13px;
+      background-color: var(--crimson);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    #send-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* =========================================================================
+       7. MODALS (Hidden with display: none when closed)
+       ========================================================================= */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background-color: rgba(4, 5, 10, 0.9);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background-color: var(--bg-black);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Wish Balloon Modal Elements */
+    .balloon-close-top {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text-primary);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .balloon-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 340px;
+      gap: 14px;
+    }
+
+    .balloon-hint {
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      color: #a1a1aa;
+      min-height: 20px;
+    }
+
+    .balloon-hint.ready {
+      color: #4ade80;
+      font-size: 15px;
+    }
+
+    .balloon-hint.charging {
+      color: #fde68a;
+    }
+
+    .lantern-ring-wrap {
+      position: relative;
+      width: 248px;
+      height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .charge-ring-svg {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) rotate(-90deg);
+      width: 248px;
+      height: 248px;
+      pointer-events: none;
+    }
+
+    .charge-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 6;
+    }
+
+    .charge-ring-fg {
+      fill: none;
+      stroke: #fbbf24;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 716.3;
+      stroke-dashoffset: 716.3;
+    }
+
+    #lantern-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .lantern-body {
+      width: 192px;
+      min-height: 208px;
+      padding: 22px 16px;
+      border-radius: 50% 50% 34% 34% / 44% 44% 56% 56%;
+      background: radial-gradient(circle at 50% 62%, #3f3f46 0%, #27272a 58%, #18181b 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .lantern-wish-text {
+      font-family: var(--font-hand);
+      font-size: 18px;
+      font-weight: 700;
+      color: #a1a1aa;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 140px;
+      overflow: hidden;
+    }
+
+    .lantern-rim {
+      width: 60px;
+      height: 9px;
+      border-radius: 0 0 6px 6px;
+      background-color: #27272a;
+      margin-top: -2px;
+    }
+
+    .lantern-flame {
+      width: 13px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 50% 70%, #ffffff 0%, #fde047 50%, #f97316 100%);
+      margin-top: -2px;
+      opacity: 0;
+    }
+
+    .lantern-string {
+      width: 2px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.28);
+      margin-top: 2px;
+    }
+
+    #lantern-btn.is-flying {
+      animation: flySky 3s cubic-bezier(0.25, 0.1, 0.3, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes flySky {
+      0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+      50%  { transform: translate(18px, -38vh) scale(0.8); opacity: 0.96; }
+      100% { transform: translate(10px, -110vh) scale(0.3); opacity: 0; }
+    }
+
+    .balloon-controls {
+      width: 100%;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .balloon-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #d4d4d8;
+      cursor: pointer;
+    }
+
+    .archive-wish-body {
+      font-family: var(--font-hand);
+      font-size: 20px;
+      color: #fef08a;
+      line-height: 1.45;
+      text-align: center;
+      padding: 12px 6px;
+    }
+
+    .archive-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    #share-canvas {
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    #toast {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 350;
+      background-color: #1c1c25;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       1. ENTRY GATE
+       ======================================================================= -->
+  <div id="entry-gate">
+    <div class="gate-card">
+      <div class="gate-header">
+        <h1 class="gate-title">Epinephrine <span>E</span></h1>
+        <p class="gate-subtitle">Share your wishes and beautiful memories with Epinephrine E from 2022 to infinity.</p>
+      </div>
+
+      <p class="gate-notice">If you share your Name and Roll, it will be shown on your sticky note.</p>
+
+      <div class="form-group">
+        <label class="form-label" for="input-name">Enter your name -</label>
+        <input id="input-name" class="form-input" type="text" maxlength="40" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-roll">Enter your roll -</label>
+        <input id="input-roll" class="form-input" type="text" inputmode="numeric" maxlength="16" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-nickname">Create nickname - (optional)</label>
+        <input id="input-nickname" class="form-input" type="text" maxlength="24" autocomplete="off" />
+      </div>
+
+      <p id="gate-error" class="gate-error"></p>
+
+      <button type="button" id="btn-enter-room" class="btn-primary" onclick="window.enterRoom()">Enter Room</button>
+      <button type="button" id="btn-skip-entry" class="btn-secondary" onclick="window.skipEntry()">Stay anonymous</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       2. MAIN APP
+       ======================================================================= -->
+  <div id="app-root">
+    <header class="sky-header" id="sky-header">
+      <div class="stars-layer" id="stars-layer"></div>
+      <div class="sky-balloons-layer" id="sky-balloons-layer"></div>
+      <canvas id="sky-canvas"></canvas>
+
+      <div class="moon-wrap">
+        <button type="button" id="moon-btn" class="moon-btn" title="Moon">
+          <div id="moon-disc" class="moon-disc"></div>
+        </button>
+      </div>
+
+      <div class="header-content">
+        <div class="header-top">
+          <h1 class="brand-title">Epinephrine <span>E</span></h1>
+          <p class="brand-sub">2022 to infinity</p>
+          <div class="identity-row">
+            <button type="button" id="identity-badge" class="identity-badge" title="Tap to change identity">
+              <span class="identity-dot"></span>
+              <span id="header-identity-text">Anonymous</span>
+            </button>
+            <span id="sync-pill" class="sync-pill">&#9679; Local Preview (Add Firebase config)</span>
+            <span class="sky-counter">&#10024; <span id="sky-balloon-count">0</span> balloons floating in the sky</span>
+          </div>
+        </div>
+        <div class="countdown-wrap">
+          <div id="countdown-pill" class="countdown-pill">2027 &bull; 00 : 00 : 00</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="room-main">
+      <div class="controls-stack">
+        <div class="filter-pills" role="tablist">
+          <button type="button" id="pill-all" class="filter-pill active">All</button>
+          <button type="button" id="pill-wish" class="filter-pill">Wishes</button>
+          <button type="button" id="pill-memory" class="filter-pill">Memories</button>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="open-balloon-btn">&#127880; <span>Wish Balloon</span></button>
+          <div class="sort-group">
+            <span class="post-count"><strong id="post-count">0</strong> notes</span>
+            <select id="sort-select" class="sort-select" aria-label="Sort notes">
+              <option value="oldest">Oldest #1</option>
+              <option value="replied">Most Replied</option>
+              <option value="shuffle">Shuffle</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="wall-container"></div>
+    </main>
+
+    <!-- Bottom Composer Bar -->
+    <div class="composer-bar">
+      <form id="composer-form" class="composer-inner">
+        <div class="composer-tools">
+          <div class="composer-left">
+            <div class="cat-toggle">
+              <button type="button" id="cat-wish-btn" class="cat-btn active-wish">Wish</button>
+              <button type="button" id="cat-memory-btn" class="cat-btn">Memory</button>
+            </div>
+            <div class="color-picker" id="color-picker" aria-label="Note color">
+              <button type="button" class="color-dot active" data-color="#fef3c7" style="background:#fef3c7;" title="Butter Yellow"></button>
+              <button type="button" class="color-dot" data-color="#ffe4e6" style="background:#ffe4e6;" title="Blush Rose"></button>
+              <button type="button" class="color-dot" data-color="#d1fae5" style="background:#d1fae5;" title="Soft Mint"></button>
+              <button type="button" class="color-dot" data-color="#e0f2fe" style="background:#e0f2fe;" title="Sky Blue"></button>
+              <button type="button" class="color-dot" data-color="#ffedd5" style="background:#ffedd5;" title="Warm Peach"></button>
+            </div>
+          </div>
+          <div class="composer-meta">
+            As <strong id="composer-identity-text">Anonymous</strong> &bull; <span id="char-count">0/350</span>
+          </div>
+        </div>
+
+        <div class="composer-row">
+          <textarea id="post-textarea" rows="1" maxlength="350" placeholder="Write a wish or memory..."></textarea>
+          <button type="submit" id="send-btn" title="Send message" aria-label="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2" fill="#ffffff"></polygon>
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       3. WISH BALLOON MODAL
+       ======================================================================= -->
+  <div id="balloon-modal" class="modal-overlay">
+    <button type="button" id="close-balloon-btn" class="balloon-close-top" aria-label="Close">&times;</button>
+    <div class="balloon-stage">
+      <p id="balloon-hint" class="balloon-hint">Write a wish first to unlock the balloon</p>
+      <div class="lantern-ring-wrap">
+        <svg class="charge-ring-svg" viewBox="0 0 248 248" aria-hidden="true">
+          <circle class="charge-ring-bg" cx="124" cy="124" r="114"></circle>
+          <circle id="charge-ring-fg" class="charge-ring-fg" cx="124" cy="124" r="114"></circle>
+        </svg>
+        <button type="button" id="lantern-btn" aria-label="Hold to light up the wish balloon">
+          <div id="lantern-body" class="lantern-body">
+            <div id="lantern-preview" class="lantern-wish-text">Your wish will glow here...</div>
+          </div>
+          <div class="lantern-rim"></div>
+          <div id="lantern-flame" class="lantern-flame"></div>
+          <div class="lantern-string"></div>
+        </button>
+      </div>
+      <div id="balloon-controls" class="balloon-controls">
+        <input id="balloon-input" class="form-input" type="text" maxlength="180" placeholder="Write your wish for the sky balloon..." />
+        <label class="balloon-check-row">
+          <input type="checkbox" id="balloon-pin-check" checked />
+          <span>Also pin this wish to the Sticky Note Wall</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       4. SKY BALLOON ARCHIVE MODAL
+       ======================================================================= -->
+  <div id="archive-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">&#127880; Floating Sky Wish</span>
+        <button type="button" id="close-archive-btn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="archive-text" class="archive-wish-body"></div>
+      <div id="archive-meta" class="archive-meta"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       5. ADMIN PIN MODAL (Triple-tap moon -> PIN 2022)
+       ======================================================================= -->
+  <div id="admin-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">Admin Mode PIN</span>
+        <button type="button" id="close-admin-btn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="admin-form">
+        <input id="admin-pin-input" class="form-input" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN" style="margin-bottom:10px;" />
+        <button type="submit" class="btn-primary" style="margin-bottom:0;">Unlock Moderation</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       6. SHARE CARD MODAL
+       ======================================================================= -->
+  <div id="share-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="modal-title">Share Note Card</span>
+        <button type="button" id="close-share-btn" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="share-canvas" width="1080" height="1350"></canvas>
+      </div>
+      <button type="button" id="download-share-btn" class="btn-primary" style="margin-bottom:0;">Download PNG</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      /* =======================================================================
+         FIREBASE REAL-TIME CONFIGURATION (For 60+ Concurrent Users)
+         Replace the PASTE_... values with your Firebase Web App config.
+         When unconfigured, the app runs seamlessly on localStorage.
+         ======================================================================= */
+      const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBJKYA1nS1S5tRS-IY6sUonPAjx2KW0lMM",
+  authDomain: "epinephrine-e-2027.firebaseapp.com",
+  projectId: "epinephrine-e-2027",
+  storageBucket: "epinephrine-e-2027.firebasestorage.app",
+  messagingSenderId: "690612916625",
+  appId: "1:690612916625:web:d988ffd1a2239d3cdf0a30",
+  measurementId: "G-SKHEW89KQS"
+};
+
+      var db = null;
+      var isFirebaseLive = false;
+
+      var KEY_POSTS = 'epi_e_posts_v6';
+      var KEY_BALLOONS = 'epi_e_balloons_v6';
+      var KEY_MY_REACTIONS = 'epi_e_my_reactions_v6';
+      var KEY_NAME = 'epi_e_name_v6';
+      var KEY_ROLL = 'epi_e_roll_v6';
+      var KEY_NICK = 'epi_e_nick_v6';
+      var KEY_ENTERED = 'epi_e_entered_v6';
+
+      var MAX_REPLIES_PER_NOTE = 5;
+      var MAX_REACTIONS_PER_POST = 2;
+      var ADMIN_PIN = '2022';
+      var PASTEL_COLORS = ['#fef3c7', '#ffe4e6', '#d1fae5', '#e0f2fe', '#ffedd5'];
+      var ROTATIONS = [-1.6, 1.4, -1.0, 1.8, -1.4, 1.1, 1.5, -1.8];
+
+      function safeGet(k, fb) {
+        try {
+          var v = window.localStorage.getItem(k);
+          return v !== null ? v : fb;
+        } catch (e) { return fb; }
+      }
+
+      function safeSet(k, v) {
+        try { window.localStorage.setItem(k, v); } catch (e) {}
+      }
+
+      var posts = [];
+      var skyBalloons = [];
+      var myReactions = {};
+      var userName = safeGet(KEY_NAME, '');
+      var userRoll = safeGet(KEY_ROLL, '');
+      var userNick = safeGet(KEY_NICK, '');
+      var activeFilter = 'All';
+      var activeSort = 'oldest';
+      var selectedCategory = 'WISH';
+      var selectedColor = '#fef3c7';
+      var isAdminMode = false;
+      var expandedReplies = {};
+      var activeShareId = null;
+      var toastTimer = null;
+
+      try {
+        var parsedPosts = JSON.parse(safeGet(KEY_POSTS, '[]'));
+        if (Array.isArray(parsedPosts)) {
+          posts = parsedPosts.map(function (it) {
+            it.replies = Array.isArray(it.replies) ? it.replies.slice(0, MAX_REPLIES_PER_NOTE) : [];
+            if (!it.reactions) it.reactions = { heart: 0, plea: 0, fire: 0 };
+            return it;
+          });
+        }
+      } catch (e) { posts = []; }
+
+      try {
+        var parsedBalloons = JSON.parse(safeGet(KEY_BALLOONS, '[]'));
+        if (Array.isArray(parsedBalloons)) skyBalloons = parsedBalloons;
+      } catch (e) { skyBalloons = []; }
+
+      try {
+        var parsedReacts = JSON.parse(safeGet(KEY_MY_REACTIONS, '{}'));
+        if (parsedReacts && typeof parsedReacts === 'object') myReactions = parsedReacts;
+      } catch (e) { myReactions = {}; }
+
+      // DOM elements
+      var entryGate = document.getElementById('entry-gate');
+      var appRoot = document.getElementById('app-root');
+      var inputName = document.getElementById('input-name');
+      var inputRoll = document.getElementById('input-roll');
+      var inputNick = document.getElementById('input-nickname');
+      var gateError = document.getElementById('gate-error');
+      var btnEnterRoom = document.getElementById('btn-enter-room');
+      var btnSkipEntry = document.getElementById('btn-skip-entry');
+
+      var skyHeader = document.getElementById('sky-header');
+      var starsLayer = document.getElementById('stars-layer');
+      var skyBalloonsLayer = document.getElementById('sky-balloons-layer');
+      var skyCanvas = document.getElementById('sky-canvas');
+      var skyCtx = null;
+      try { skyCtx = skyCanvas.getContext('2d'); } catch (e) {}
+
+      var moonBtn = document.getElementById('moon-btn');
+      var moonDisc = document.getElementById('moon-disc');
+      var identityBadge = document.getElementById('identity-badge');
+      var headerIdentityText = document.getElementById('header-identity-text');
+      var composerIdentityText = document.getElementById('composer-identity-text');
+      var syncPill = document.getElementById('sync-pill');
+      var skyBalloonCount = document.getElementById('sky-balloon-count');
+      var countdownPill = document.getElementById('countdown-pill');
+
+      var pillAll = document.getElementById('pill-all');
+      var pillWish = document.getElementById('pill-wish');
+      var pillMemory = document.getElementById('pill-memory');
+      var sortSelect = document.getElementById('sort-select');
+      var postCountEl = document.getElementById('post-count');
+      var wallContainer = document.getElementById('wall-container');
+      var openBalloonBtn = document.getElementById('open-balloon-btn');
+
+      var composerForm = document.getElementById('composer-form');
+      var catWishBtn = document.getElementById('cat-wish-btn');
+      var catMemoryBtn = document.getElementById('cat-memory-btn');
+      var colorPicker = document.getElementById('color-picker');
+      var postTextarea = document.getElementById('post-textarea');
+      var charCountEl = document.getElementById('char-count');
+
+      var balloonModal = document.getElementById('balloon-modal');
+      var closeBalloonBtn = document.getElementById('close-balloon-btn');
+      var balloonHint = document.getElementById('balloon-hint');
+      var lanternBtn = document.getElementById('lantern-btn');
+      var lanternBody = document.getElementById('lantern-body');
+      var lanternPreview = document.getElementById('lantern-preview');
+      var lanternFlame = document.getElementById('lantern-flame');
+      var chargeRingFg = document.getElementById('charge-ring-fg');
+      var balloonControls = document.getElementById('balloon-controls');
+      var balloonInput = document.getElementById('balloon-input');
+      var balloonPinCheck = document.getElementById('balloon-pin-check');
+
+      var archiveModal = document.getElementById('archive-modal');
+      var closeArchiveBtn = document.getElementById('close-archive-btn');
+      var archiveText = document.getElementById('archive-text');
+      var archiveMeta = document.getElementById('archive-meta');
+
+      var adminModal = document.getElementById('admin-modal');
+      var closeAdminBtn = document.getElementById('close-admin-btn');
+      var adminForm = document.getElementById('admin-form');
+      var adminPinInput = document.getElementById('admin-pin-input');
+
+      var shareModal = document.getElementById('share-modal');
+      var closeShareBtn = document.getElementById('close-share-btn');
+      var downloadShareBtn = document.getElementById('download-share-btn');
+      var shareCanvas = document.getElementById('share-canvas');
+      var toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        try {
+          toastEl.textContent = msg;
+          toastEl.style.display = 'block';
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toastEl.style.display = 'none'; }, 2800);
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        var d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
+      }
+
+      function formatTimeAgo(ts) {
+        var sec = Math.floor((Date.now() - ts) / 1000);
+        if (sec < 60) return 'Just now';
+        var min = Math.floor(sec / 60);
+        if (min < 60) return min + 'm ago';
+        var hr = Math.floor(min / 60);
+        if (hr < 24) return hr + 'h ago';
+        return Math.floor(hr / 24) + 'd ago';
+      }
+
+      function getAuthorLabel(n, r, k) {
+        n = (n || '').trim();
+        r = (r || '').trim();
+        k = (k || '').trim();
+        if (n && r) return n + ' (Roll ' + r + ')';
+        if (r && k) return k + ' (Roll ' + r + ')';
+        if (k) return k;
+        return 'Anonymous';
+      }
+
+      function updateIdentityUI() {
+        var lbl = getAuthorLabel(userName, userRoll, userNick);
+        headerIdentityText.textContent = lbl;
+        composerIdentityText.textContent = lbl;
+      }
+
+      /* -----------------------------------------------------------------------
+         ENTRY GATE LOGIC
+         ----------------------------------------------------------------------- */
+      function showGateErr(msg) {
+        gateError.textContent = msg;
+        gateError.style.display = 'block';
+      }
+
+      function clearGateErr() {
+        gateError.textContent = '';
+        gateError.style.display = 'none';
+      }
+
+      window.enterRoom = function () {
+        clearGateErr();
+        var n = inputName.value.trim();
+        var r = inputRoll.value.trim();
+        var k = inputNick.value.trim();
+
+        if (n && !r) {
+          showGateErr('Please enter your Roll along with your Name.');
+          return;
+        }
+        if (r && !n && !k) {
+          showGateErr('Please enter your Name or a Nickname along with your Roll.');
+          return;
+        }
+
+        // Switch views FIRST
+        entryGate.style.display = 'none';
+        appRoot.style.display = 'flex';
+
+        try {
+          userName = n;
+          userRoll = r;
+          userNick = k;
+          safeSet(KEY_NAME, userName);
+          safeSet(KEY_ROLL, userRoll);
+          safeSet(KEY_NICK, userNick);
+          safeSet(KEY_ENTERED, '1');
+          updateIdentityUI();
+          resizeSkyCanvas();
+          renderWall();
+          triggerCelebration();
+          showToast('Entered as ' + getAuthorLabel(userName, userRoll, userNick));
+        } catch (e) {}
+      };
+
+      window.skipEntry = function () {
+        clearGateErr();
+        // Switch views FIRST
+        entryGate.style.display = 'none';
+        appRoot.style.display = 'flex';
+
+        try {
+          userName = '';
+          userRoll = '';
+          userNick = '';
+          safeSet(KEY_NAME, '');
+          safeSet(KEY_ROLL, '');
+          safeSet(KEY_NICK, '');
+          safeSet(KEY_ENTERED, '1');
+          updateIdentityUI();
+          resizeSkyCanvas();
+          renderWall();
+          showToast('Entered as Anonymous');
+        } catch (e) {}
+      };
+
+      /* -----------------------------------------------------------------------
+         SHARE CARD CANVAS POSTER (Robust Character-by-Character Wrapping)
+         ----------------------------------------------------------------------- */
+      function wrapTextCanvas(ctx, text, maxWidth) {
+        var paragraphs = String(text || '').split(/\n/);
+        var allLines = [];
+
+        for (var pIdx = 0; pIdx < paragraphs.length; pIdx++) {
+          var para = paragraphs[pIdx].trim();
+          if (!para) {
+            allLines.push('');
+            continue;
+          }
+
+          var words = para.split(/\s+/);
+          var currentLine = '';
+
+          for (var wIdx = 0; wIdx < words.length; wIdx++) {
+            var word = words[wIdx];
+
+            // Break single unbroken word character-by-character if it exceeds maxWidth
+            if (ctx.measureText(word).width > maxWidth) {
+              if (currentLine) {
+                allLines.push(currentLine);
+                currentLine = '';
+              }
+              var chunk = '';
+              for (var ch of word) {
+                var testChunk = chunk + ch;
+                if (chunk && ctx.measureText(testChunk).width > maxWidth) {
+                  allLines.push(chunk);
+                  chunk = ch;
+                } else {
+                  chunk = testChunk;
+                }
+              }
+              if (chunk) currentLine = chunk;
+            } else {
+              var testLine = currentLine ? (currentLine + ' ' + word) : word;
+              if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+                allLines.push(currentLine);
+                currentLine = word;
+              } else {
+                currentLine = testLine;
+              }
+            }
+          }
+
+          if (currentLine) allLines.push(currentLine);
+        }
+
+        return allLines;
+      }
+
+      function drawShareCard(post) {
+        try {
+          var ctx = shareCanvas.getContext('2d');
+          var W = 1080, H = 1350;
+          var cardW = 780, cardH = 780;
+          var cardPadX = 64;
+          var maxTextWidth = cardW - (cardPadX * 2);
+          var maxTextHeight = 460;
+
+          ctx.fillStyle = '#0a0a0d';
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#f4f4f5';
+          ctx.font = '800 66px system-ui, sans-serif';
+          ctx.fillText('Epinephrine E', W / 2, 165);
+          ctx.fillStyle = '#a1a1aa';
+          ctx.font = '500 28px system-ui, sans-serif';
+          ctx.fillText('2022 to infinity', W / 2, 218);
+
+          // Draw tilted sticky note background
+          ctx.save();
+          ctx.translate(W / 2, 700);
+          ctx.rotate((post.rot || -1.2) * Math.PI / 180);
+          ctx.fillStyle = post.color || '#fef3c7';
+          ctx.fillRect(-cardW / 2, -cardH / 2, cardW, cardH);
+          ctx.restore();
+
+          // Category badge
+          ctx.fillStyle = post.category === 'WISH' ? '#9f1239' : '#0f172a';
+          ctx.font = '800 26px system-ui, sans-serif';
+          ctx.fillText(post.category, W / 2, 415);
+
+          // Dynamic font sizing & character-safe wrapping
+          var fontSize = 42;
+          var lineHeight = 58;
+          var lines = [];
+
+          while (fontSize >= 20) {
+            ctx.font = '600 ' + fontSize + 'px "Segoe Print", Georgia, cursive, serif';
+            lineHeight = Math.round(fontSize * 1.38);
+            lines = wrapTextCanvas(ctx, post.text, maxTextWidth);
+            if ((lines.length * lineHeight) <= maxTextHeight || fontSize === 20) {
+              break;
+            }
+            fontSize -= 2;
+          }
+
+          ctx.fillStyle = '#0f172a';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          var totalHeight = lines.length * lineHeight;
+          var startY = 700 - (totalHeight / 2) + (lineHeight / 2);
+
+          for (var i = 0; i < lines.length; i++) {
+            ctx.fillText(lines[i], W / 2, startY + (i * lineHeight));
+          }
+
+          // Author & reply count footer
+          ctx.fillStyle = 'rgba(15,23,42,0.82)';
+          ctx.font = '700 32px system-ui, sans-serif';
+          ctx.fillText('\u2014 ' + (post.author || 'Anonymous'), W / 2, 1005);
+          ctx.fillStyle = 'rgba(15,23,42,0.6)';
+          ctx.font = '600 24px system-ui, sans-serif';
+          ctx.fillText('\uD83D\uDCAC ' + (post.replies ? post.replies.length : 0) + '/5 replies', W / 2, 1055);
+          ctx.fillStyle = '#71717a';
+          ctx.font = '600 22px system-ui, sans-serif';
+          ctx.fillText('EPINEPHRINE E \u2022 2022 TO INFINITY', W / 2, 1245);
+        } catch (e) {}
+      }
+
+      function playReleaseChime() {
+        try {
+          var ctx = getAudioCtx();
+          if (!ctx) return;
+          [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) {
+            var osc = ctx.createOscillator();
+            var g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(f, ctx.currentTime + i * 0.07);
+            g.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.07);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.07 + 0.55);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(ctx.currentTime + i * 0.07);
+            osc.stop(ctx.currentTime + i * 0.07 + 0.6);
+          });
+        } catch (e) {}
+      }
+
+      function startHoldHum() {
+        try {
+          var ctx = getAudioCtx();
+          if (!ctx) return;
+          stopHoldHum();
+          holdOsc = ctx.createOscillator();
+          holdGain = ctx.createGain();
+          holdOsc.type = 'sine';
+          holdOsc.frequency.setValueAtTime(175, ctx.currentTime);
+          holdOsc.frequency.linearRampToValueAtTime(510, ctx.currentTime + 3.6);
+          holdGain.gain.setValueAtTime(0.04, ctx.currentTime);
+          holdOsc.connect(holdGain); holdGain.connect(ctx.destination);
+          holdOsc.start();
+        } catch (e) {}
+      }
+
+      function stopHoldHum() {
+        try {
+          if (holdOsc) { holdOsc.stop(); holdOsc.disconnect(); holdOsc = null; }
+          if (holdGain) { holdGain.disconnect(); holdGain = null; }
+        } catch (e) {}
+      }
+
+      /* -----------------------------------------------------------------------
+         SKY STARS, COUNTDOWN, BALLOON ARCHIVE & FIREWORKS
+         ----------------------------------------------------------------------- */
+      function buildStars() {
+        var html = '';
+        for (var i = 0; i < 38; i++) {
+          var sz = (Math.random() * 2 + 1).toFixed(1);
+          html += '<span class="star" style="width:' + sz + 'px;height:' + sz + 'px;left:' + (Math.random() * 100).toFixed(1) + '%;top:' + (Math.random() * 90).toFixed(1) + '%;--tw-dur:' + (Math.random() * 3 + 1.8).toFixed(2) + 's;"></span>';
+        }
+        starsLayer.innerHTML = html;
+      }
+
+      function renderSkyBalloons() {
+        skyBalloonCount.textContent = String(skyBalloons.length);
+        var html = '';
+        for (var i = 0; i < skyBalloons.length; i++) {
+          var b = skyBalloons[i];
+          var left = typeof b.left === 'number' ? b.left : (14 + (i * 19) % 70);
+          var top = typeof b.top === 'number' ? b.top : (18 + (i * 23) % 58);
+          html += '<button type="button" class="sky-balloon-star" data-bidx="' + i + '" style="left:' + left + '%;top:' + top + '%;--fd-dur:' + (3.5 + (i % 3) * 0.7) + 's;" aria-label="Read floating wish"></button>';
+        }
+        skyBalloonsLayer.innerHTML = html;
+      }
+
+      function updateCountdown() {
+        try {
+          var target = new Date('2027-01-01T00:00:00+06:00').getTime();
+          var diff = target - Date.now();
+          if (diff <= 0) {
+            countdownPill.textContent = '00 : 00 : 00 \u2022 Happy New Year 2027!';
+            return;
+          }
+          var total = Math.floor(diff / 1000);
+          var hh = String(Math.floor(total / 3600)).padStart(2, '0');
+          var mm = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+          var ss = String(total % 60).padStart(2, '0');
+          countdownPill.textContent = '2027 \u2022 ' + hh + ' : ' + mm + ' : ' + ss;
+        } catch (e) {}
+      }
+
+      var particles = [], starsShoot = [], animId = null;
+
+      function resizeSkyCanvas() {
+        try {
+          skyCanvas.width = skyHeader.clientWidth || window.innerWidth;
+          skyCanvas.height = skyHeader.clientHeight || 178;
+        } catch (e) {}
+      }
+
+      function triggerCelebration() {
+        try {
+          if (!skyCtx) return;
+          resizeSkyCanvas();
+          var w = skyCanvas.width, h = skyCanvas.height;
+          var cols = ['#fef08a', '#fbbf24', '#fb7185', '#e11d48', '#ffffff'];
+          for (var b = 0; b < 3; b++) {
+            var cx = w * (0.18 + Math.random() * 0.64);
+            var cy = h * (0.2 + Math.random() * 0.45);
+            for (var i = 0; i < 20; i++) {
+              var ang = (Math.PI * 2 * i) / 20;
+              var sp = 1.2 + Math.random() * 2.4;
+              particles.push({ x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, alpha: 1, sz: 1.5 + Math.random() * 2, c: cols[i % cols.length] });
+            }
+          }
+          starsShoot.push({ x: Math.random() * w * 0.4, y: 16, vx: 6, vy: 1.4, alpha: 1 });
+          if (!animId) stepSky();
+        } catch (e) {}
+      }
+
+      function stepSky() {
+        try {
+          if (!skyCtx) return;
+          skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+          for (var i = particles.length - 1; i >= 0; i--) {
+            var p = particles[i];
+            p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.alpha -= 0.018;
+            if (p.alpha <= 0) { particles.splice(i, 1); continue; }
+            skyCtx.globalAlpha = p.alpha; skyCtx.fillStyle = p.c;
+            skyCtx.beginPath(); skyCtx.arc(p.x, p.y, p.sz, 0, Math.PI * 2); skyCtx.fill();
+          }
+          for (var j = starsShoot.length - 1; j >= 0; j--) {
+            var s = starsShoot[j];
+            s.x += s.vx; s.y += s.vy; s.alpha -= 0.022;
+            if (s.alpha <= 0) { starsShoot.splice(j, 1); continue; }
+            skyCtx.globalAlpha = s.alpha; skyCtx.strokeStyle = '#fef08a'; skyCtx.lineWidth = 2;
+            skyCtx.beginPath(); skyCtx.moveTo(s.x, s.y); skyCtx.lineTo(s.x - s.vx * 5, s.y - s.vy * 5); skyCtx.stroke();
+          }
+          skyCtx.globalAlpha = 1;
+          animId = (particles.length || starsShoot.length) ? requestAnimationFrame(stepSky) : null;
+        } catch (e) { animId = null; }
+      }
+
+      /* -----------------------------------------------------------------------
+         POSTS, MASONRY WALL, REACTIONS (MAX 2) & REPLIES (MAX 5)
+         ----------------------------------------------------------------------- */
+      function savePosts() { safeSet(KEY_POSTS, JSON.stringify(posts)); }
+      function saveBalloons() { safeSet(KEY_BALLOONS, JSON.stringify(skyBalloons)); }
+      function saveMyReactions() { safeSet(KEY_MY_REACTIONS, JSON.stringify(myReactions)); }
+
+      function setSyncStatus(live) {
+        isFirebaseLive = Boolean(live);
+        if (!syncPill) return;
+        if (isFirebaseLive) {
+          syncPill.className = 'sync-pill live';
+          syncPill.innerHTML = '&#9679; Live Sync (60+)';
+        } else {
+          syncPill.className = 'sync-pill';
+          syncPill.innerHTML = '&#9679; Local Preview (Add Firebase config)';
+        }
+      }
+
+      function loadScript(src) {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+
+      function initFirebaseSync() {
+        try {
+          if (!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.indexOf('PASTE_') === 0) {
+            setSyncStatus(false);
+            return;
+          }
+          loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js')
+            .then(function () {
+              return loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js');
+            })
+            .then(function () {
+              if (!window.firebase.apps.length) {
+                window.firebase.initializeApp(FIREBASE_CONFIG);
+              }
+              db = window.firebase.firestore();
+              setSyncStatus(true);
+
+              // Real-time listener for sticky notes (strictly oldest-first)
+              db.collection('epinephrine_posts')
+                .orderBy('createdAt', 'asc')
+                .onSnapshot(function (snapshot) {
+                  var synced = [];
+                  snapshot.forEach(function (doc) {
+                    var data = doc.data() || {};
+                    data.id = doc.id;
+                    data.replies = Array.isArray(data.replies) ? data.replies.slice(0, MAX_REPLIES_PER_NOTE) : [];
+                    if (!data.reactions) data.reactions = { heart: 0, plea: 0, fire: 0 };
+                    synced.push(data);
+                  });
+                  posts = synced;
+                  savePosts();
+                  renderWall();
+                }, function () {
+                  setSyncStatus(false);
+                });
+
+              // Real-time listener for Sky Balloon Archive
+              db.collection('epinephrine_balloons')
+                .orderBy('createdAt', 'asc')
+                .onSnapshot(function (snapshot) {
+                  var syncedB = [];
+                  snapshot.forEach(function (doc) {
+                    var bData = doc.data() || {};
+                    bData.id = doc.id;
+                    syncedB.push(bData);
+                  });
+                  skyBalloons = syncedB;
+                  saveBalloons();
+                  renderSkyBalloons();
+                });
+            })
+            .catch(function () {
+              setSyncStatus(false);
+            });
+        } catch (e) {
+          setSyncStatus(false);
+        }
+      }
+
+      function addPost(text, category, color) {
+        var idx = posts.length;
+        var docId = 'p-' + Date.now() + '-' + Math.floor(Math.random() * 10000);
+        var newPost = {
+          id: docId,
+          category: category,
+          author: getAuthorLabel(userName, userRoll, userNick),
+          text: text,
+          color: color || selectedColor || PASTEL_COLORS[idx % PASTEL_COLORS.length],
+          rot: ROTATIONS[idx % ROTATIONS.length],
+          tapeRot: idx % 2 === 0 ? 1.5 : -1.5,
+          createdAt: Date.now(),
+          reactions: { heart: 0, plea: 0, fire: 0 },
+          replies: []
+        };
+        if (isFirebaseLive && db) {
+          db.collection('epinephrine_posts').doc(docId).set(newPost).catch(function () {
+            showToast('Sync error — saved locally');
+          });
+        } else {
+          posts.push(newPost);
+          savePosts();
+        }
+      }
+
+      function renderWall() {
+        var filtered = posts.filter(function (p) { return activeFilter === 'All' || p.category === activeFilter; });
+        postCountEl.textContent = String(filtered.length);
+
+        if (filtered.length === 0) {
+          wallContainer.innerHTML =
+            '<div class="empty-state">' +
+              '<div class="empty-icon">&#128221;</div>' +
+              '<h3>The sticky note wall is empty</h3>' +
+              '<p>Write the very first wish or memory below to pin it as <strong>#1</strong>, or launch a <strong>&#127880; Wish Balloon</strong> into the starry sky.</p>' +
+            '</div>';
+          return;
+        }
+
+        // Assign permanent chronological index (#1 oldest, #2 second, #3 third...)
+        var indexed = filtered.map(function (p) {
+          return { post: p, chronoNum: posts.indexOf(p) + 1 };
+        });
+
+        if (activeSort === 'oldest') {
+          indexed.sort(function (a, b) { return a.post.createdAt - b.post.createdAt; });
+        } else if (activeSort === 'replied') {
+          indexed.sort(function (a, b) {
+            return (b.post.replies ? b.post.replies.length : 0) - (a.post.replies ? a.post.replies.length : 0);
+          });
+        } else if (activeSort === 'shuffle') {
+          for (var s = indexed.length - 1; s > 0; s--) {
+            var r = Math.floor(Math.random() * (s + 1));
+            var t = indexed[s]; indexed[s] = indexed[r]; indexed[r] = t;
+          }
+        }
+
+        var html = '<div class="masonry-wall">';
+        for (var i = 0; i < indexed.length; i++) {
+          var p = indexed[i].post;
+          var num = indexed[i].chronoNum;
+          var isWish = p.category === 'WISH';
+          var rx = p.reactions || { heart: 0, plea: 0, fire: 0 };
+          var mine = Array.isArray(myReactions[p.id]) ? myReactions[p.id] : [];
+          var replies = Array.isArray(p.replies) ? p.replies.slice(0, MAX_REPLIES_PER_NOTE) : [];
+          var isFull = replies.length >= MAX_REPLIES_PER_NOTE;
+          var isOpen = Boolean(expandedReplies[p.id]);
+
+          var repliesHtml = '';
+          if (isOpen) {
+            var strips = replies.length === 0
+              ? '<div class="reply-empty">No replies yet.</div>'
+              : replies.map(function (rep) {
+                  return '<div class="reply-strip"><div class="reply-text">' + escapeHtml(rep.text) + '</div><div class="reply-meta"><span>' + escapeHtml(rep.author || 'Anonymous') + '</span><span>' + formatTimeAgo(rep.createdAt) + '</span></div></div>';
+                }).join('');
+            var rFoot = isFull
+              ? '<div class="reply-limit-notice">Reply limit reached (5/5)</div>'
+              : '<form class="reply-form" data-reply-form="1" data-id="' + escapeHtml(p.id) + '"><input type="text" class="reply-input" maxlength="200" placeholder="Reply..." /><button type="submit" class="reply-send">Send</button></form>';
+            repliesHtml = '<div class="replies-box">' + strips + rFoot + '</div>';
+          }
+
+          var delBtn = isAdminMode
+            ? '<button type="button" class="admin-del-btn" data-action="delete" data-id="' + escapeHtml(p.id) + '" title="Delete">&#128465;</button>'
+            : '';
+
+          html +=
+            '<article class="sticky-note" style="background-color:' + (p.color || '#fef3c7') + '; --note-rot:' + (p.rot || -1) + 'deg; --tape-rot:' + (p.tapeRot || 1) + 'deg;">' +
+              '<div class="note-tape"></div>' +
+              '<div class="note-top">' +
+                '<div class="note-badges">' +
+                  '<span class="note-index">#' + num + '</span>' +
+                  '<span class="note-tag ' + (isWish ? 'tag-wish' : 'tag-memory') + '">' + p.category + '</span>' +
+                '</div>' +
+                delBtn +
+              '</div>' +
+              '<div class="note-text">' + escapeHtml(p.text) + '</div>' +
+              '<div class="note-meta">' +
+                '<span class="note-author">&mdash; ' + escapeHtml(p.author || 'Anonymous') + '</span>' +
+                '<span>' + formatTimeAgo(p.createdAt) + '</span>' +
+              '</div>' +
+              '<div class="note-footer">' +
+                '<div class="note-btn-group">' +
+                  '<button type="button" class="react-btn' + (mine.indexOf('heart') !== -1 ? ' active' : '') + '" data-action="react" data-id="' + escapeHtml(p.id) + '" data-type="heart">&#10084;&#65039;' + (rx.heart || 0) + '</button>' +
+                  '<button type="button" class="react-btn' + (mine.indexOf('plea') !== -1 ? ' active' : '') + '" data-action="react" data-id="' + escapeHtml(p.id) + '" data-type="plea">&#129402;' + (rx.plea || 0) + '</button>' +
+                  '<button type="button" class="react-btn' + (mine.indexOf('fire') !== -1 ? ' active' : '') + '" data-action="react" data-id="' + escapeHtml(p.id) + '" data-type="fire">&#128293;' + (rx.fire || 0) + '</button>' +
+                '</div>' +
+                '<div class="note-btn-group">' +
+                  '<button type="button" class="reply-toggle-btn" data-action="toggle-reply" data-id="' + escapeHtml(p.id) + '">&#128172;' + replies.length + '/5</button>' +
+                  '<button type="button" class="share-icon-btn" data-action="share" data-id="' + escapeHtml(p.id) + '" title="Share card">&#8599;</button>' +
+                '</div>' +
+              '</div>' +
+              repliesHtml +
+            '</article>';
+        }
+        html += '</div>';
+        wallContainer.innerHTML = html;
+      }
+
+      /* -----------------------------------------------------------------------
+         WISH BALLOON PRESS-AND-HOLD (~3.6s charge, capped at 7s)
+         ----------------------------------------------------------------------- */
+      var RING_C = 716.3;
+      var CHARGE_MS = 3600;
+      var holdRaf = null, holdStart = 0, holdProg = 0, isLitReady = false, isLaunching = false;
+
+      function updateBalloonVisual(p) {
+        chargeRingFg.style.strokeDashoffset = String(RING_C * (1 - p));
+        if (p <= 0) {
+          lanternBody.style.background = 'radial-gradient(circle at 50% 62%, #3f3f46 0%, #27272a 58%, #18181b 100%)';
+          lanternBody.style.boxShadow = '0 12px 28px rgba(0,0,0,0.7)';
+          lanternPreview.style.color = '#a1a1aa';
+          lanternFlame.style.opacity = '0';
+          return;
+        }
+        lanternBody.style.background = p < 0.45
+          ? 'radial-gradient(circle at 50% 62%, #78350f 0%, #451a03 58%, #1c1917 100%)'
+          : 'radial-gradient(circle at 50% 62%, #fef08a 0%, #fbbf24 46%, #e11d48 96%)';
+        lanternBody.style.boxShadow = '0 0 ' + Math.round(14 + p * 54) + 'px ' + Math.round(p * 12) + 'px rgba(251, 191, 36, ' + (0.2 + p * 0.68).toFixed(2) + ')';
+        lanternPreview.style.color = p < 0.45 ? '#fde68a' : '#450a0a';
+        lanternFlame.style.opacity = String(Math.min(1, p * 1.4));
+      }
+
+      function resetBalloon() {
+        if (holdRaf) cancelAnimationFrame(holdRaf);
+        stopHoldHum();
+        holdRaf = null; holdProg = 0; isLitReady = false; isLaunching = false;
+        lanternBtn.classList.remove('is-flying');
+        chargeRingFg.style.stroke = '#fbbf24';
+        updateBalloonVisual(0);
+        var hasText = balloonInput.value.trim().length > 0;
+        balloonHint.textContent = hasText ? 'Press & hold the balloon to light it up' : 'Write a wish first to unlock the balloon';
+        balloonHint.className = hasText ? 'balloon-hint charging' : 'balloon-hint';
+      }
+
+      function beginHold(e) {
+        if (e && e.cancelable) e.preventDefault();
+        if (isLaunching || isLitReady) return;
+        if (!balloonInput.value.trim()) {
+          balloonInput.focus();
+          showToast('Write a wish first!');
+          return;
+        }
+        startHoldHum();
+        holdStart = performance.now() - holdProg * CHARGE_MS;
+        balloonHint.textContent = 'Keep holding to light it up...';
+        balloonHint.className = 'balloon-hint charging';
+        function tick(now) {
+          holdProg = Math.min(1, (now - holdStart) / CHARGE_MS);
+          updateBalloonVisual(holdProg);
+          if (holdProg >= 1) {
+            isLitReady = true;
+            stopHoldHum();
+            chargeRingFg.style.stroke = '#4ade80';
+            balloonHint.textContent = 'Now release it to the sky!';
+            balloonHint.className = 'balloon-hint ready';
+            holdRaf = null;
+          } else {
+            holdRaf = requestAnimationFrame(tick);
+          }
+        }
+        holdRaf = requestAnimationFrame(tick);
+      }
+
+      function endHold() {
+        stopHoldHum();
+        if (isLaunching) return;
+        if (holdRaf) { cancelAnimationFrame(holdRaf); holdRaf = null; }
+        var txt = balloonInput.value.trim();
+        if (!txt) return;
+        if (!isLitReady) {
+          holdProg = 0;
+          updateBalloonVisual(0);
+          balloonHint.textContent = 'Hold a little longer to light it up';
+          return;
+        }
+
+        isLaunching = true;
+        balloonControls.style.display = 'none';
+        lanternBtn.classList.add('is-flying');
+        playReleaseChime();
+        triggerCelebration();
+
+        var newBalloon = {
+          text: txt,
+          left: 12 + Math.random() * 68,
+          top: 18 + Math.random() * 54,
+          createdAt: Date.now()
+        };
+        if (isFirebaseLive && db) {
+          db.collection('epinephrine_balloons').add(newBalloon).catch(function () {});
+        } else {
+          skyBalloons.push(newBalloon);
+          saveBalloons();
+          renderSkyBalloons();
+        }
+
+        if (balloonPinCheck.checked) {
+          addPost(txt, 'WISH', '#fef3c7');
+          if (!isFirebaseLive) renderWall();
+        }
+        setTimeout(function () {
+          balloonControls.style.display = 'flex';
+          balloonInput.value = '';
+          resetBalloon();
+          balloonModal.style.display = 'none';
+          showToast('Wish floating in the starry sky \u2728');
+        }, 2800);
+      }
+
+      /* -----------------------------------------------------------------------
+         SHARE CARD CANVAS POSTER
+         ----------------------------------------------------------------------- */
+      function drawShareCard(post) {
+        try {
+          var ctx = shareCanvas.getContext('2d'), W = 1080, H = 1350;
+          ctx.fillStyle = '#0a0a0d'; ctx.fillRect(0, 0, W, H);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#f4f4f5'; ctx.font = '800 66px system-ui, sans-serif'; ctx.fillText('Epinephrine E', W / 2, 165);
+          ctx.fillStyle = '#a1a1aa'; ctx.font = '500 28px system-ui, sans-serif'; ctx.fillText('2022 to infinity', W / 2, 218);
+          ctx.save(); ctx.translate(W / 2, 700); ctx.rotate((post.rot || -1.2) * Math.PI / 180);
+          ctx.fillStyle = post.color || '#fef3c7'; ctx.fillRect(-390, -390, 780, 780); ctx.restore();
+          ctx.fillStyle = post.category === 'WISH' ? '#9f1239' : '#0f172a';
+          ctx.font = '800 26px system-ui, sans-serif'; ctx.fillText(post.category, W / 2, 425);
+          ctx.fillStyle = '#0f172a'; ctx.font = '600 44px "Segoe Print", Georgia, cursive, serif';
+          var words = post.text.split(/\s+/), line = '', lines = [];
+          for (var i = 0; i < words.length; i++) {
+            var test = line + words[i] + ' ';
+            if (ctx.measureText(test).width > 640 && i > 0) { lines.push(line.trim()); line = words[i] + ' '; } else line = test;
+          }
+          lines.push(line.trim());
+          var sy = 700 - (lines.length * 64) / 2 + 32;
+          lines.forEach(function (l, idx) { ctx.fillText(l, W / 2, sy + idx * 64); });
+          ctx.fillStyle = 'rgba(15,23,42,0.82)'; ctx.font = '700 32px system-ui, sans-serif';
+          ctx.fillText('\u2014 ' + (post.author || 'Anonymous'), W / 2, 1005);
+          ctx.fillStyle = 'rgba(15,23,42,0.6)'; ctx.font = '600 24px system-ui, sans-serif';
+          ctx.fillText('\uD83D\uDCAC ' + (post.replies ? post.replies.length : 0) + '/5 replies', W / 2, 1055);
+          ctx.fillStyle = '#71717a'; ctx.font = '600 22px system-ui, sans-serif'; ctx.fillText('EPINEPHRINE E \u2022 2022 TO INFINITY', W / 2, 1245);
+        } catch (e) {}
+      }
+
+      /* -----------------------------------------------------------------------
+         EVENT LISTENERS
+         ----------------------------------------------------------------------- */
+      btnEnterRoom.addEventListener('click', window.enterRoom);
+      btnSkipEntry.addEventListener('click', window.skipEntry);
+      window.addEventListener('resize', resizeSkyCanvas);
+
+      identityBadge.addEventListener('click', function () {
+        inputName.value = userName;
+        inputRoll.value = userRoll;
+        inputNick.value = userNick;
+        clearGateErr();
+        appRoot.style.display = 'none';
+        entryGate.style.display = 'flex';
+      });
+
+      var moonTaps = [];
+      moonBtn.addEventListener('click', function () {
+        var now = Date.now();
+        moonTaps.push(now);
+        moonTaps = moonTaps.filter(function (t) { return now - t < 1200; });
+        if (moonTaps.length >= 3) {
+          moonTaps = [];
+          if (isAdminMode) {
+            isAdminMode = false; moonDisc.classList.remove('admin-on'); renderWall(); showToast('Admin Mode Disabled');
+          } else {
+            adminPinInput.value = ''; adminModal.style.display = 'flex'; adminPinInput.focus();
+          }
+        }
+      });
+
+      closeAdminBtn.addEventListener('click', function () { adminModal.style.display = 'none'; });
+      adminForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (adminPinInput.value.trim() === ADMIN_PIN) {
+          isAdminMode = true; moonDisc.classList.add('admin-on'); adminModal.style.display = 'none'; renderWall(); showToast('Admin Mode Unlocked');
+        } else { showToast('Incorrect PIN'); }
+      });
+
+      pillAll.addEventListener('click', function () { activeFilter = 'All'; pillAll.className = 'filter-pill active'; pillWish.className = 'filter-pill'; pillMemory.className = 'filter-pill'; renderWall(); });
+      pillWish.addEventListener('click', function () { activeFilter = 'WISH'; pillAll.className = 'filter-pill'; pillWish.className = 'filter-pill active'; pillMemory.className = 'filter-pill'; renderWall(); });
+      pillMemory.addEventListener('click', function () { activeFilter = 'MEMORY'; pillAll.className = 'filter-pill'; pillWish.className = 'filter-pill'; pillMemory.className = 'filter-pill active'; renderWall(); });
+      sortSelect.addEventListener('change', function () { activeSort = sortSelect.value; renderWall(); });
+
+      catWishBtn.addEventListener('click', function () { selectedCategory = 'WISH'; catWishBtn.className = 'cat-btn active-wish'; catMemoryBtn.className = 'cat-btn'; });
+      catMemoryBtn.addEventListener('click', function () { selectedCategory = 'MEMORY'; catWishBtn.className = 'cat-btn'; catMemoryBtn.className = 'cat-btn active-memory'; });
+
+      colorPicker.addEventListener('click', function (e) {
+        var dot = e.target.closest('.color-dot');
+        if (!dot) return;
+        selectedColor = dot.getAttribute('data-color');
+        colorPicker.querySelectorAll('.color-dot').forEach(function (d) { d.classList.remove('active'); });
+        dot.classList.add('active');
+      });
+
+      postTextarea.addEventListener('input', function () {
+        postTextarea.style.height = 'auto';
+        postTextarea.style.height = Math.min(postTextarea.scrollHeight, 100) + 'px';
+        charCountEl.textContent = postTextarea.value.length + '/350';
+      });
+
+      composerForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var txt = postTextarea.value.trim();
+        if (!txt) { postTextarea.focus(); return; }
+        addPost(txt, selectedCategory, selectedColor);
+        postTextarea.value = ''; postTextarea.style.height = 'auto'; charCountEl.textContent = '0/350';
+        playPinSound(); triggerCelebration(); renderWall();
+        showToast('Pinned as #' + posts.length + ' \u2728');
+      });
+
+      openBalloonBtn.addEventListener('click', function () {
+        balloonInput.value = postTextarea.value.trim();
+        lanternPreview.textContent = balloonInput.value || 'Your wish will glow here...';
+        balloonControls.style.display = 'flex';
+        resetBalloon();
+        balloonModal.style.display = 'flex';
+      });
+
+      closeBalloonBtn.addEventListener('click', function () {
+        resetBalloon();
+        balloonModal.style.display = 'none';
+      });
+
+      balloonInput.addEventListener('input', function () {
+        var v = balloonInput.value.trim();
+        lanternPreview.textContent = v || 'Your wish will glow here...';
+        if (!isLaunching && !isLitReady) {
+          balloonHint.textContent = v ? 'Press & hold the balloon to light it up' : 'Write a wish first to unlock the balloon';
+          balloonHint.className = v ? 'balloon-hint charging' : 'balloon-hint';
+        }
+      });
+
+      lanternBtn.addEventListener('pointerdown', beginHold);
+      lanternBtn.addEventListener('pointerup', endHold);
+      lanternBtn.addEventListener('pointercancel', endHold);
+      lanternBtn.addEventListener('touchstart', beginHold, { passive: false });
+      lanternBtn.addEventListener('touchend', endHold);
+      lanternBtn.addEventListener('mousedown', beginHold);
+      lanternBtn.addEventListener('mouseup', endHold);
+      lanternBtn.addEventListener('mouseleave', endHold);
+
+      skyBalloonsLayer.addEventListener('click', function (e) {
+        var s = e.target.closest('.sky-balloon-star');
+        if (!s) return;
+        var b = skyBalloons[parseInt(s.getAttribute('data-bidx'), 10)];
+        if (!b) return;
+        archiveText.textContent = b.text;
+        archiveMeta.textContent = 'Released anonymously \u2022 ' + formatTimeAgo(b.createdAt);
+        archiveModal.style.display = 'flex';
+      });
+      closeArchiveBtn.addEventListener('click', function () { archiveModal.style.display = 'none'; });
+
+      wallContainer.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var id = btn.getAttribute('data-id');
+        var idx = posts.findIndex(function (x) { return x.id === id; });
+        if (idx === -1) return;
+        var p = posts[idx];
+
+        if (action === 'react') {
+          var t = btn.getAttribute('data-type');
+          if (!p.reactions) p.reactions = { heart: 0, plea: 0, fire: 0 };
+          var mine = Array.isArray(myReactions[id]) ? myReactions[id] : [];
+          var pos = mine.indexOf(t);
+          var delta = 0;
+          if (pos !== -1) {
+            mine.splice(pos, 1);
+            delta = -1;
+            p.reactions[t] = Math.max(0, (p.reactions[t] || 0) - 1);
+          } else {
+            if (mine.length >= MAX_REACTIONS_PER_POST) {
+              showToast('Max 2 reactions per post! Tap an active reaction to change it.');
+              return;
+            }
+            mine.push(t);
+            delta = 1;
+            p.reactions[t] = (p.reactions[t] || 0) + 1;
+          }
+          myReactions[id] = mine;
+          saveMyReactions();
+          if (isFirebaseLive && db && window.firebase) {
+            var updateObj = {};
+            updateObj['reactions.' + t] = window.firebase.firestore.FieldValue.increment(delta);
+            db.collection('epinephrine_posts').doc(id).update(updateObj).catch(function () {});
+          } else {
+            savePosts();
+            renderWall();
+          }
+        } else if (action === 'toggle-reply') {
+          expandedReplies[id] = !expandedReplies[id];
+          renderWall();
+        } else if (action === 'share') {
+          activeShareId = id;
+          drawShareCard(p);
+          shareModal.style.display = 'flex';
+        } else if (action === 'delete' && isAdminMode) {
+          if (isFirebaseLive && db) {
+            db.collection('epinephrine_posts').doc(id).delete().then(function () {
+              showToast('Note deleted for everyone');
+            }).catch(function () {
+              showToast('Failed to delete note');
+            });
+          } else {
+            posts.splice(idx, 1);
+            savePosts(); renderWall();
+            showToast('Note deleted');
+          }
+        }
+      });
+
+      wallContainer.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (!form || form.getAttribute('data-reply-form') !== '1') return;
+        e.preventDefault();
+        var id = form.getAttribute('data-id');
+        var inp = form.querySelector('.reply-input');
+        var txt = inp ? inp.value.trim() : '';
+        if (!txt) return;
+        var p = posts.find(function (x) { return x.id === id; });
+        if (!p) return;
+        if (!Array.isArray(p.replies)) p.replies = [];
+        if (p.replies.length >= MAX_REPLIES_PER_NOTE) {
+          showToast('Reply limit reached (5/5)');
+          return;
+        }
+        var replyObj = {
+          id: 'r-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          author: getAuthorLabel(userName, userRoll, userNick),
+          text: txt,
+          createdAt: Date.now()
+        };
+        expandedReplies[id] = true;
+
+        if (isFirebaseLive && db) {
+          var postRef = db.collection('epinephrine_posts').doc(id);
+          db.runTransaction(function (tx) {
+            return tx.get(postRef).then(function (doc) {
+              if (!doc.exists) throw new Error('missing');
+              var current = Array.isArray(doc.data().replies) ? doc.data().replies : [];
+              if (current.length >= MAX_REPLIES_PER_NOTE) {
+                throw new Error('limit');
+              }
+              current.push(replyObj);
+              tx.update(postRef, { replies: current });
+            });
+          }).then(function () {
+            if (inp) inp.value = '';
+            showToast('Reply added');
+          }).catch(function (err) {
+            if (err && err.message === 'limit') {
+              showToast('Reply limit reached (5/5)');
+            } else {
+              showToast('Could not send reply');
+            }
+          });
+        } else {
+          p.replies.push(replyObj);
+          savePosts(); renderWall();
+          showToast('Reply added');
+        }
+      });
+
+      wallContainer.addEventListener('submit', function (e) {
+        var form = e.target;
+        if (!form || form.getAttribute('data-reply-form') !== '1') return;
+        e.preventDefault();
+        var id = form.getAttribute('data-id');
+        var inp = form.querySelector('.reply-input');
+        var txt = inp ? inp.value.trim() : '';
+        if (!txt) return;
+        var p = posts.find(function (x) { return x.id === id; });
+        if (!p) return;
+        if (!Array.isArray(p.replies)) p.replies = [];
+        if (p.replies.length >= MAX_REPLIES_PER_NOTE) {
+          showToast('Reply limit reached (5/5)');
+          return;
+        }
+        p.replies.push({ id: 'r-' + Date.now(), author: getAuthorLabel(userName, userRoll, userNick), text: txt, createdAt: Date.now() });
+        expandedReplies[id] = true;
+        savePosts(); renderWall();
+        showToast('Reply added');
+      });
+
+      closeShareBtn.addEventListener('click', function () { shareModal.style.display = 'none'; });
+      downloadShareBtn.addEventListener('click', function () {
+        try {
+          var a = document.createElement('a');
+          a.download = 'EpinephrineE-note-' + (activeShareId || 'card') + '.png';
+          a.href = shareCanvas.toDataURL('image/png');
+          a.click();
+          showToast('PNG downloaded');
+        } catch (e) {}
+      });
+
+      // Boot
+      try {
+        buildStars();
+        renderSkyBalloons();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        initFirebaseSync();
+        if (safeGet(KEY_ENTERED, '') === '1') {
+          entryGate.style.display = 'none';
+          appRoot.style.display = 'flex';
+          updateIdentityUI();
+          resizeSkyCanvas();
+          renderWall();
+        } else {
+          entryGate.style.display = 'flex';
+          appRoot.style.display = 'none';
+          updateIdentityUI();
+          renderWall();
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
